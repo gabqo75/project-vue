@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
 import MenuView from '../views/MenuView.vue';
+import PanierView from '../views/PanierView.vue';
 
-const PanierView = { template: '<div><h1>Mon Panier</h1></div>' };
 const AdminView = { template: '<div><h1>Gestion Commandes</h1></div>' };
 
 const routes = [
