@@ -10,9 +10,16 @@ const plats = ref([
   { id: 3, nom: 'Salade César', prix: 10, description: 'Poulet grillé, croûtons, sauce césar.', nouveau: false }
 ]);
 
+const showToast = ref(false);
+const toastMessage = ref('');
+
 const handleAjout = (plat) => {
   ajouterAuPanier(plat);
-  alert(`${plat.nom} ajouté au panier !`);
+  toastMessage.value = `${plat.nom} ajouté au panier !`;
+  showToast.value = true;
+  setTimeout(() => {
+    showToast.value = false;
+  }, 2000);
 };
 </script>
 
@@ -31,6 +38,12 @@ const handleAjout = (plat) => {
         </template>
       </PlatItem>
     </div>
+
+    <Transition name="toast">
+      <div v-if="showToast" class="toast">
+        {{ toastMessage }}
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -46,5 +59,23 @@ const handleAjout = (plat) => {
   padding: 2px 8px;
   border-radius: 10px;
   font-size: 0.8em;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #42b983;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+.toast-enter-active, .toast-leave-active {
+  transition: all 0.5s ease;
+}
+.toast-enter-from, .toast-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
 }
 </style>

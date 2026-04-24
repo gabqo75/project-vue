@@ -57,7 +57,7 @@
 
     <Transition name="toast">
       <div v-if="showToast" class="toast">
-        ✅ Commande envoyée ! Bon appétit 🍽️
+        Commande envoyée !
       </div>
     </Transition>
 
@@ -84,7 +84,6 @@ const totalAvecLivraison = computed(() =>
   total.value < 30 ? total.value + 2.5 : total.value
 )
 
-// Watcher : recalcule le total à chaque modification du panier
 watch(
   panier,
   (liste) => {
@@ -134,7 +133,7 @@ const finaliserCommande = () => {
 }
 
 onMounted(() => {
-  console.log('Panier chargé –', panier.value.length, 'article(s)')
+  console.log('Panier –', panier.value.length, 'article(s)')
 })
 </script>
 
